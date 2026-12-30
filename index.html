@@ -5,16 +5,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="favicon.ico?v=b027aa29">
+<link rel="icon" href="favicon.ico?v=c14b7e9d">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="favicon/site.webmanifest">
 <meta name="theme-color" content="#0d1117">
 <title>fl_IP</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=B612&family=Barlow:wght@500;600&family=Barlow+Condensed:wght@700&family=Rajdhani:wght@500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=B612&family=Barlow:wght@500;600&family=Barlow+Condensed:wght@700&family=Hanken+Grotesk:wght@400;500;600&family=Rajdhani:wght@500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/css/flag-icons.min.css">
-<link rel="stylesheet" href="style.css?v=b027aa29">
+<link rel="stylesheet" href="style.css?v=c14b7e9d">
 </head>
 <body>
 <canvas class="backdrop" id="backdrop" aria-hidden="true"></canvas>
@@ -40,6 +40,7 @@
 <span class="field-value">
 <span id="val-country"><span class="skeleton" style="width:90px"></span></span>
 <div class="card-flag" id="flag"></div>
+<span class="plain-code" id="val-code" aria-hidden="true"></span>
 </span>
 </div>
 <div class="field">
@@ -64,7 +65,7 @@
 <div class="card-footer" id="card-footer">
 <div class="btn-row">
 <button class="btn" id="btn-reload" disabled>Test again</button>
-<button class="btn btn-dice" id="btn-random" aria-label="Random country" title="Random country"><span class="die-toss"><span class="die" id="die"></span></span></button>
+<button class="btn btn-dice" id="btn-random" aria-label="Random country" title="Random country"><span class="die-toss"><span class="die" id="die"></span></span><svg class="dot-die" id="dot-die" viewBox="0 0 18 18" aria-hidden="true"></svg><svg class="plain-die" viewBox="0 0 18 18" aria-hidden="true"><path d="M1.5 1.5H16.5V16.5H1.5Z"/><path class="square-pips" id="square-pips"/></svg></button>
 </div>
 <div class="error-msg" id="error-msg" style="display:none"></div>
 </div>
@@ -91,6 +92,12 @@
 <button class="theme-btn" id="btn-vice" title="Coast" aria-label="Coast">
 <svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor" stroke-width="1"><path d="M12.2 8.8C10 3.2 4.6 2.8 1.8 8.2C5.2 6.4 8.8 6.8 12.2 8.8Z"/><path d="M12.2 8.8C13.6 2.8 19.4 2.2 22.4 7.6C18.8 6 15.4 6.6 12.2 8.8Z"/><path d="M12.2 8.8C7.4 7.6 4 11 4.8 15.8C6.6 12.2 9 10.2 12.2 8.8Z"/><path d="M12.2 8.8C17 7.6 20.2 11 19.4 15.8C17.6 12.2 15.4 10.2 12.2 8.8Z"/><path d="M11.2 9.4C11.4 14 10.6 18 8.8 22H12.6C13.8 17.8 13.9 13.6 13.2 9.4Z"/></g></svg>
 </button>
+<button class="theme-btn" id="btn-tech" title="Sampler" aria-label="Sampler">
+<svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor" stroke="none"><circle cx="6.5" cy="6.5" r="1.9"/><circle cx="12" cy="6.5" r="1.9"/><circle cx="17.5" cy="6.5" r="1.9"/><circle cx="6.5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="17.5" cy="12" r="1.9"/><circle cx="6.5" cy="17.5" r="1.9"/><circle cx="12" cy="17.5" r="1.9"/><circle cx="17.5" cy="17.5" r="1.9"/></g></svg>
+</button>
+<button class="theme-btn" id="btn-plain" title="Plain" aria-label="Plain">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/></svg>
+</button>
 <button class="theme-btn switch-btn" id="btn-sound" title="Sound" aria-label="Sound">
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5H7L11.5 5.5V18.5L7 14.5H3.5Z"/><path class="on" d="M15 9A4.2 4.2 0 0 1 15 15M17.8 6.2A8.2 8.2 0 0 1 17.8 17.8"/><path class="off" d="M15.5 9.5L20.5 14.5M20.5 9.5L15.5 14.5"/></svg>
 </button>
@@ -101,6 +108,6 @@
 <a class="repo" href="https://github.com/gizmolet/flip" target="_blank" rel="noopener" aria-label="fl_IP on GitHub">
 <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
 </a>
-<script src="app.js?v=b027aa29"></script>
+<script src="app.js?v=c14b7e9d"></script>
 </body>
 </html>

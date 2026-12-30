@@ -27,7 +27,7 @@ It is a website: open it and play. Nothing to download or install.
 - **Jackpots**: Every third roll fills all 15 flaps, and each theme celebrates in its own way.
 - **Quiet when you want**: The speaker turns the sound off, the star turns the jackpots off.
 
-## Four themes
+## Six themes
 
 It starts light or dark, as your system is set. Switch at the bottom of the page, or swipe on a phone.
 
@@ -47,10 +47,18 @@ It starts light or dark, as your system is set. Switch at the bottom of the page
 
 <p><img src="screens/coast.webp" alt="Coast theme: a sunny game map with Miami marked by a pink pin" width="100%"></p>
 
+**Sampler**
+
+<p><img src="screens/sampler.webp" alt="Sampler theme: a black screen with orange dots for the address and a map of Sweden made of round holes" width="100%"></p>
+
+**Plain**
+
+<p><img src="screens/plain.webp" alt="Plain theme: only the address, the flag, the city and the ping next to a thin outline of France" width="100%"></p>
+
 <details>
-<summary><b>Spoiler</b>: what the four jackpots look like</summary>
+<summary><b>Spoiler</b>: what the jackpots look like</summary>
 <br>
-<p><img src="screens/jackpots.webp" alt="Four jackpots: a burgundy stamp, a lighthouse, a green access log, and the words Mission passed with five stars" width="100%"></p>
+<p><img src="screens/jackpots.webp" alt="Six pictures: a burgundy stamp, a lighthouse, a green access log, the words Mission passed with five stars, an orange wave across a dotted map, and for Plain an empty page that says be serious" width="100%"></p>
 
 </details>
 
@@ -58,7 +66,7 @@ It starts light or dark, as your system is set. Switch at the bottom of the page
 
 The map moves into the card, and the dice says why the city is on the list.
 
-<p><img src="screens/phones.webp" alt="Four phones, one for each theme: Corleone from The Godfather, Liverpool with Anfield, Tokyo from Lost in Translation, Kingston from Cool Runnings" width="100%"></p>
+<p><img src="screens/phones.webp" alt="Six phones, one for each theme: Corleone from The Godfather, Liverpool with Anfield, Tokyo from Lost in Translation, Kingston from Cool Runnings, Reykjavik as the northernmost capital, and the outline of Brazil" width="100%"></p>
 
 The data in the pictures is made up.
 
